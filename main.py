@@ -1,19 +1,33 @@
-"""The alarm clock explains itself."""
+"""The alarm clock was only the soundtrack."""
 
 import os
 
-TEXT = (
-    "I did ring. You promoted me to soundtrack, danced through three "
-    "snoozes in your dream, and then asked for an encore."
-)
+# It rang; the dream remixed it into music.
+DEFENSE = "I did ring."
+DREAM = "You promoted me to soundtrack, danced through three snoozes in your dream,"
+ENCORE = "then asked for an encore."
+LIMIT = 200
 
 
-def main() -> None:
-    assert 1 <= len(TEXT) <= 200, len(TEXT)
+def build_line() -> str:
+    beats = [DEFENSE, DREAM, ENCORE]
+    return " ".join(beats).strip()
+
+
+def check(line: str) -> None:
+    assert line, "line must not be empty"
+    assert len(line) <= LIMIT, len(line)
+    assert "\n" not in line
+
+
+def emit(line: str) -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line)
 
 
 if __name__ == "__main__":
-    main()
+    excuse = build_line()
+    check(excuse)
+    emit(excuse)
